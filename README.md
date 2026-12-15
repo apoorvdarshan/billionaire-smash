@@ -8,7 +8,7 @@ Who's more smash-worthy? Vote on billionaires in head-to-head matchups, ranked b
 
 - **Framework**: Next.js 16 + TypeScript
 - **Styling**: Tailwind CSS v4
-- **Database**: SQLite via Prisma (local), Turso (production)
+- **Database**: Turso (libSQL) in production, queried directly with `@libsql/client`; Prisma ORM 7 for the schema, local SQLite and the seed script
 - **Data**: Forbes 400 API
 
 ## Getting Started
@@ -38,6 +38,8 @@ TURSO_DATABASE_URL=
 TURSO_AUTH_TOKEN=
 ```
 
+Prisma CLI commands read the database URL from `DATABASE_URL` in `prisma.config.ts` and fall back to the local SQLite file `prisma/dev.db`, so `prisma generate` needs no database variables. `prisma.config.ts` loads `.env`, so `npx prisma db seed` passes the `.env` Turso credentials to the seed; `npm run db:seed` without them seeds `prisma/dev.db`.
+
 ## Project Structure
 
 ```
@@ -57,10 +59,12 @@ src/
     Nav.tsx
     Footer.tsx
   lib/
-    prisma.ts             # Prisma client (Turso adapter in prod)
+    db.ts                 # libSQL client (Turso in production)
 prisma/
   schema.prisma
-  seed.ts
+  seed.ts                 # Seeds billionaires with Prisma Client
+prisma.config.ts          # Prisma CLI config: schema, database URL, seed command
+generated/prisma/         # Generated Prisma Client (gitignored)
 ```
 
 ## Deployment

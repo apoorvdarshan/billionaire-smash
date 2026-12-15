@@ -1,10 +1,10 @@
-import { PrismaClient } from "@prisma/client";
-import { PrismaLibSQL } from "@prisma/adapter-libsql";
+import { PrismaClient } from "../generated/prisma/client";
+import { PrismaLibSql } from "@prisma/adapter-libsql";
 import { readFileSync } from "fs";
 import { join } from "path";
 
 function buildClient(): PrismaClient {
-  const adapter = new PrismaLibSQL({
+  const adapter = new PrismaLibSql({
     url: process.env.TURSO_DATABASE_URL || "file:./prisma/dev.db",
     authToken: process.env.TURSO_AUTH_TOKEN,
   });
