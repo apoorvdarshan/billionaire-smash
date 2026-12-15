@@ -19,7 +19,7 @@
   "dependencies": {
     "@libsql/client": "^0.18.0",
     "@opennextjs/cloudflare": "^1.21.0",
-    "@prisma/adapter-libsql": "^6.19.3",
+    "@prisma/adapter-libsql": "^7.10.1",
     "@prisma/client": "^6.19.3",
     "next": "^16.5.1",
     "react": "^19.3.1",
