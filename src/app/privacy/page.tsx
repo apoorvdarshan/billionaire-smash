@@ -16,7 +16,7 @@ export default function PrivacyPage() {
 
       <div className="space-y-8 text-sm text-[var(--text-secondary)] leading-relaxed">
         <p>
-          Last updated: August 25, 2026
+          Last updated: December 15, 2026
         </p>
 
         <section>
@@ -26,6 +26,12 @@ export default function PrivacyPage() {
             choice. If you choose to set a display name, that name is stored locally in your browser and
             sent with your votes. We do not collect email addresses, passwords, or other personal
             identifiers.
+          </p>
+          <p className="mt-3">
+            bsmash also uses Cloudflare Web Analytics to see how many people visit and which pages they
+            view. It sets no cookies, stores nothing on your device and doesn&apos;t follow you to other
+            sites. We only see totals, such as page views, referring sites, countries, browser and device
+            types, and page load times.
           </p>
         </section>
 
@@ -41,8 +47,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-3">Data Storage</h2>
           <p>
-            All data is stored in a hosted database (Turso). We do not sell, share, or transfer
-            your data to third parties.
+            Votes, display names and the visitor count are stored in a hosted database (Turso). We do
+            not sell, share, or transfer your data to third parties.
           </p>
         </section>
 
