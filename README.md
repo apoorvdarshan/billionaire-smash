@@ -6,7 +6,7 @@ Who's more smash-worthy? Vote on billionaires in head-to-head matchups, ranked b
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 + TypeScript
+- **Framework**: Next.js 16 + TypeScript
 - **Styling**: Tailwind CSS v4
 - **Database**: SQLite via Prisma (local), Turso (production)
 - **Data**: Forbes 400 API
