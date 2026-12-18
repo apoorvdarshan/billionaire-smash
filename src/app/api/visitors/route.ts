@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isbot } from "isbot";
 import { getDb, numberValue } from "@/lib/db";
 
 export async function GET() {
@@ -11,7 +12,14 @@ export async function GET() {
   }
 }
 
-export async function POST() {
+export async function POST(request: Request) {
+  const agent = request.headers.get("user-agent")?.trim();
+  // Meta renders the footer in a fresh browser context for each indexed page.
+  // Its Chromium user agent can omit the crawler documentation URL.
+  if (!agent || /\bmeta-(?:webindexer|externalagent|externalfetcher)\b/i.test(agent) || isbot(agent)) {
+    return GET();
+  }
+
   try {
     const result = await getDb().execute({
       sql: `INSERT INTO SiteStats (id, visitorCount, updatedAt) VALUES (1, 1, CURRENT_TIMESTAMP)
